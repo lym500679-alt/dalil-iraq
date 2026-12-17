@@ -3,212 +3,337 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b16">
-<title>دليل العراق | DAL</title>
+<title>DAL | اكتشف العراق</title>
 <style>
 :root{
---bg:#071b16;--card:#102b21;--gold:#d8b66b;
---white:#f7f3e9;--muted:#b8c8be;--line:#315344
+--bg:#071b16;--panel:#102b21;--panel2:#18392b;
+--gold:#d9b76e;--white:#f8f4e9;--muted:#b9c9bd;
+--line:#345744
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial;line-height:1.8}
-header{position:sticky;top:0;z-index:5;background:#0b211af2;border-bottom:1px solid var(--line);padding:12px 5%}
-.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:#081e18ed;
+backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{max-width:1200px;margin:auto;padding:12px 18px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-size:24px;font-weight:bold;color:var(--gold)}
-.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted)}
-nav{display:flex;gap:13px;flex-wrap:wrap}
-nav a{font-size:13px;color:white;text-decoration:none}
+.logo small{display:block;font-size:9px;letter-spacing:4px;color:var(--muted)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;color:var(--white)}
 nav a:hover{color:var(--gold)}
-.hero{padding:85px 20px;text-align:center;background:linear-gradient(135deg,#174431,#071b16)}
-.hero small{color:var(--gold);letter-spacing:3px}
-.hero h1{font-size:clamp(36px,8vw,65px);line-height:1.3;margin:15px 0;color:var(--gold)}
-.hero p{color:#dce5dc;max-width:600px;margin:15px auto}
-.btn{display:inline-block;background:var(--gold);color:#10251b;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
-.btn2{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-section{max-width:1100px;margin:auto;padding:40px 18px}
-.heading{text-align:center;margin-bottom:25px}
-.heading h2{color:var(--gold);margin:0;font-size:27px}
-.heading p{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.card h3{color:var(--gold);margin:0 0 8px}
-.card p{color:var(--muted);font-size:14px;margin:0}
-.emoji{font-size:27px}
-.search{width:100%;padding:13px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:white;font-size:16px;margin-bottom:18px}
-select,input{width:100%;padding:12px;margin:8px 0;background:#071b16;border:1px solid var(--line);border-radius:8px;color:white;font-size:15px}
+.lang{background:transparent;color:var(--gold);border:1px solid var(--gold);
+padding:7px 12px;border-radius:7px}
+.hero{min-height:520px;display:grid;place-items:center;text-align:center;
+padding:65px 20px;background:
+linear-gradient(90deg,#061710bb,#061710a8),
+url("https://tourismcoop.iq/storage/62/conversions/hero-01-babylon-ishtar-gate-md.webp")
+center/cover}
+.hero-inner{max-width:780px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}
+.hero h1{font-size:clamp(39px,8vw,76px);line-height:1.25;margin:15px 0}
+.hero p{font-size:17px;color:#e2e8df}
+.btn{display:inline-block;background:var(--gold);color:#10251b;
+border:0;border-radius:8px;padding:11px 22px;text-decoration:none;
+font-weight:bold;cursor:pointer;margin:5px}
+.btn.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.wrap{max-width:1150px;margin:auto;padding:48px 18px}
+.heading{text-align:center;margin-bottom:27px}
+.heading h2{color:var(--gold);font-size:29px;margin:0}
+.heading p{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+max-width:850px;margin:-35px auto 0;position:relative;padding:0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:15px;text-align:center}
+.stat strong{display:block;color:var(--gold);font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:14px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card img{width:100%;height:175px;object-fit:cover;display:block}
+.cardbody{padding:16px}
+.card h3{color:var(--gold);margin:0 0 7px}
+.card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.search,input,select{width:100%;padding:13px;margin:8px 0;
+border:1px solid var(--line);border-radius:8px;
+background:#081c16;color:white;font-size:15px}
+.search{margin-bottom:18px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tool{background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:20px}
+.tool h3{color:var(--gold);margin-top:0}
 .result{color:var(--gold);font-weight:bold;margin-top:12px}
-.info{background:#142e23;border-right:3px solid var(--gold);padding:14px;margin-top:18px;color:var(--muted);font-size:13px}
-footer{text-align:center;background:#04120e;padding:30px 15px;color:var(--muted);border-top:1px solid var(--line)}
+.muted{color:var(--muted);font-size:12px}
+.source{display:block;padding:13px;margin:9px 0;
+background:var(--panel2);border:1px solid var(--line);
+border-radius:9px;text-decoration:none}
+.source:hover{border-color:var(--gold)}
+.source strong{color:var(--gold)}
+.note{padding:14px;border-right:3px solid var(--gold);
+background:#142b21;color:var(--muted);font-size:13px;margin-top:15px}
+.phrase{padding:10px;border-bottom:1px solid var(--line);color:var(--muted)}
+footer{background:#04110d;text-align:center;padding:35px 15px;
+border-top:1px solid var(--line);color:var(--muted)}
 footer strong{color:var(--gold)}
+[hidden]{display:none!important}
+@media(max-width:600px){
+nav{gap:10px}
+nav a{font-size:11px}
+.hero{min-height:440px}
+.stats{grid-template-columns:1fr 1fr}
+.stats .stat:last-child{grid-column:span 2}
+}
 </style>
 </head>
 <body>
 
 <header>
 <div class="head">
-<div class="logo">دليل العراق <small>DAL • IRAQ GUIDE</small></div>
+<div class="logo">دليل العراق <small>DISCOVER IRAQ • DAL</small></div>
 <nav>
 <a href="#home">الرئيسية</a>
 <a href="#cities">المحافظات</a>
-<a href="#heritage">الآثار</a>
-<a href="#tools">أدوات السائح</a>
-<a href="#about">حول الموقع</a>
+<a href="#places">المعالم</a>
+<a href="#prices">الأسعار</a>
+<a href="#planner">خطط رحلتك</a>
 </nav>
+<button class="lang" onclick="toggleLang()">EN / AR</button>
 </div>
 </header>
 
+<main>
 <div class="hero" id="home">
-<small>WELCOME TO IRAQ</small>
-<h1>العراق.. أرض الحضارات</h1>
-<p>اكتشف تاريخ بلاد الرافدين، وتعرّف على مدنها ومعالمها وثقافتها، واجعل رحلتك في العراق تجربة لا تُنسى.</p>
-<a class="btn" href="#cities">ابدأ الاستكشاف</a>
-<a class="btn btn2" href="#heritage">اكتشف الآثار</a>
+<div class="hero-inner">
+<div class="eyebrow">WELCOME TO MESOPOTAMIA</div>
+<h1>العراق.. حضارة لا تنتهي</h1>
+<p>من بابل إلى الأهوار، ومن جبال كردستان إلى شط العرب..
+اكتشف أرض التاريخ وكرم الضيافة.</p>
+<a class="btn" href="#places">اكتشف العراق</a>
+<a class="btn secondary" href="#planner">خطط لرحلتك</a>
+</div>
 </div>
 
-<section id="cities">
-<div class="heading">
-<h2>محافظات العراق</h2>
-<p>ثماني عشرة محافظة، وتاريخ وثقافة متنوعة</p>
+<div class="stats">
+<div class="stat"><strong>18</strong><span>محافظة عراقية</span></div>
+<div class="stat"><strong>آلاف السنين</strong><span>من الحضارة والتاريخ</span></div>
+<div class="stat"><strong>6</strong><span>مواقع تراث عالمي مدرجة لدى اليونسكو</span></div>
 </div>
-<input class="search" id="citySearch" placeholder="ابحث عن محافظة..." oninput="searchCities()">
+
+<section class="wrap" id="cities">
+<div class="heading">
+<h2>اكتشف محافظات العراق</h2>
+<p>كل مدينة حكاية، وكل محافظة عالم من الجمال</p>
+</div>
+<input class="search" id="citySearch" placeholder="ابحث عن محافظة..." oninput="filterCities()">
 <div class="grid" id="cityGrid"></div>
 </section>
 
-<section id="heritage">
+<section class="wrap" id="places">
 <div class="heading">
-<h2>كنوز العراق التاريخية</h2>
-<p>محطات من تاريخ الحضارات القديمة</p>
+<h2>جواهر العراق السياحية</h2>
+<p>محطات تستحق أن تكون ضمن رحلتك</p>
 </div>
 <div class="grid">
-<div class="card"><div class="emoji">🏛️</div><h3>بابل</h3><p>مدينة تاريخية عريقة ارتبط اسمها بالحضارة البابلية وبقايا آثارها المميزة.</p></div>
-<div class="card"><div class="emoji">🦁</div><h3>بوابة عشتار</h3><p>من أشهر رموز بابل القديمة، وترتبط بتاريخ العمارة والفنون الرافدينية.</p></div>
-<div class="card"><div class="emoji">🏺</div><h3>أور</h3><p>مدينة سومرية قديمة في محافظة ذي قار، تشتهر بالزقورة.</p></div>
-<div class="card"><div class="emoji">📜</div><h3>نينوى</h3><p>مدينة آشورية تاريخية تقع قرب الموصل، وتضم مواقع أثرية مهمة.</p></div>
-<div class="card"><div class="emoji">⛰️</div><h3>أشور</h3><p>موقع أثري آشوري مهم على ضفاف نهر دجلة.</p></div>
-<div class="card"><div class="emoji">🌴</div><h3>الأهوار</h3><p>بيئة مائية فريدة في جنوب العراق، مدرجة ضمن التراث العالمي.</p></div>
+<article class="card">
+<img src="https://tourismcoop.iq/storage/62/conversions/hero-01-babylon-ishtar-gate-md.webp" alt="بوابة عشتار في بابل" loading="lazy">
+<div class="cardbody"><h3>بابل التاريخية</h3>
+<p>إحدى أشهر مدن الحضارة القديمة، وموطن بوابة عشتار وآثار بابل.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Babylon+Iraq">الموقع على الخريطة</a></div>
+</article>
+<article class="card">
+<img src="https://tourismcoop.iq/storage/699/conversions/%D8%B3%D8%A7%D9%85%D8%B1%D8%A7%D8%A1-md.webp" alt="ملوية سامراء" loading="lazy">
+<div class="cardbody"><h3>ملوية سامراء</h3>
+<p>معلم معماري شهير من العصر العباسي في محافظة صلاح الدين.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Malwiya+Samarra+Iraq">الموقع على الخريطة</a></div>
+</article>
+<article class="card">
+<img src="https://tourismcoop.iq/storage/68/conversions/iq-najaf-md.webp" alt="النجف" loading="lazy">
+<div class="cardbody"><h3>النجف الأشرف</h3>
+<p>مدينة عريقة ذات مكانة دينية وثقافية وتاريخية.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Najaf+Iraq">الموقع على الخريطة</a></div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="الطبيعة العراقية" loading="lazy">
+<div class="cardbody"><h3>طبيعة الأهوار</h3>
+<p>عالم مائي فريد في جنوب العراق، يتميز بالقصب والمضيف والتراث المحلي.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Iraqi+Marshes">الموقع على الخريطة</a></div>
+</article>
 </div>
 </section>
 
-<section id="tools">
+<section class="wrap" id="prices">
 <div class="heading">
-<h2>أدوات السائح</h2>
-<p>أدوات بسيطة تساعدك في التخطيط لرحلتك</p>
+<h2>مركز معلومات الأسعار</h2>
+<p>مصادر خارجية لمراجعة المؤشرات والأسعار المنشورة</p>
 </div>
 <div class="grid">
-<div class="card">
-<div class="emoji">💰</div>
-<h3>حاسبة ميزانية الرحلة</h3>
+<div class="card"><div class="cardbody">
+<h3>💱 أسعار العملات</h3>
+<p>راجع نشرات أسعار العملات المنشورة من البنك المركزي العراقي.</p>
+<a class="btn" href="https://cbi.iq/" target="_blank" rel="noopener">البنك المركزي العراقي</a>
+</div></div>
+<div class="card"><div class="cardbody">
+<h3>🍽️ مؤشرات أسعار الغذاء</h3>
+<p>تقارير متابعة أسعار الغذاء وتكاليف السلة الغذائية في العراق.</p>
+<a class="btn" href="https://iraq.un.org/" target="_blank" rel="noopener">تقارير الأمم المتحدة في العراق</a>
+</div></div>
+<div class="card"><div class="cardbody">
+<h3>🏛️ أسعار الزيارات السياحية</h3>
+<p>اطلع على قوائم المعالم والتذاكر والتجارب السياحية المنشورة.</p>
+<a class="btn" href="https://tourismcoop.iq/en/things-to-do" target="_blank" rel="noopener">دليل المعالم والتذاكر</a>
+</div></div>
+</div>
+<div class="note">
+تنبيه للزوار: أسعار الطعام والتاكسي تختلف حسب المدينة والمكان والوقت.
+لا توجد في هذا الموقع أسعار لحظية موحدة لكل العراق. بعض صفحات عروض الرحلات
+قد تعرض بيانات تجريبية؛ تحقق من الجهة المقدمة قبل الاعتماد أو الحجز.
+</div>
+</section>
+
+<section class="wrap" id="planner">
+<div class="heading">
+<h2>خطط رحلتك إلى العراق</h2>
+<p>احسب ميزانيتك بشكل تقريبي قبل الانطلاق</p>
+</div>
+<div class="tools">
+<div class="tool">
+<h3>💰 حاسبة الميزانية</h3>
 <label>عدد أيام الرحلة</label>
-<input type="number" id="days" min="1" value="3">
-<label>المصروف اليومي بالدينار</label>
-<input type="number" id="daily" min="0" value="50000">
-<button class="btn" onclick="budget()">احسب الميزانية</button>
+<input id="days" type="number" min="1" value="3">
+<label>ميزانيتك اليومية بالدينار</label>
+<input id="daily" type="number" min="0" value="50000">
+<label>عدد المسافرين</label>
+<input id="people" type="number" min="1" value="1">
+<button class="btn" onclick="calculateBudget()">احسب الميزانية</button>
 <div class="result" id="budgetResult"></div>
 </div>
-<div class="card">
-<div class="emoji">🚕</div>
-<h3>تقدير أجرة النقل</h3>
+<div class="tool">
+<h3>🚕 تقدير تكلفة النقل</h3>
 <label>المسافة بالكيلومتر</label>
-<input type="number" id="distance" min="0" value="5">
-<label>التكلفة التقديرية لكل كيلومتر</label>
-<input type="number" id="rate" min="0" value="1000">
-<button class="btn" onclick="taxi()">احسب التقدير</button>
+<input id="km" type="number" min="0" value="10">
+<label>سعر الكيلومتر التقديري بالدينار</label>
+<input id="fare" type="number" min="0" value="1000">
+<button class="btn" onclick="calculateTaxi()">احسب التكلفة</button>
 <div class="result" id="taxiResult"></div>
+<p class="muted">هذا مثال حسابي فقط، وليس تعرفة رسمية لسيارات الأجرة.</p>
 </div>
-<div class="card">
-<div class="emoji">🌍</div>
-<h3>عبارات للمسافر</h3>
-<label>اختر اللغة</label>
-<select id="language" onchange="phrases()">
-<option value="en">الإنجليزية</option>
-<option value="fr">الفرنسية</option>
-<option value="de">الألمانية</option>
-</select>
-<div class="result" id="phrasesResult"></div>
+<div class="tool">
+<h3>🗣️ عبارات للمسافر</h3>
+<div class="phrase">Hello — مرحباً</div>
+<div class="phrase">Thank you — شكراً</div>
+<div class="phrase">Where is the hotel? — أين الفندق؟</div>
+<div class="phrase">How much is this? — كم سعر هذا؟</div>
+<div class="phrase">I need help — أحتاج إلى المساعدة</div>
 </div>
 </div>
-<div class="info">تنبيه: أسعار النقل والمصروفات في الحاسبات تقديرية للتخطيط فقط، وليست أسعاراً رسمية أو عروضاً من شركات النقل.</div>
 </section>
 
-<section id="about">
+<section class="wrap" id="about">
 <div class="heading">
-<h2>عن دليل العراق</h2>
-<p>بوابتك للتعرّف على العراق</p>
+<h2>رسالتنا إلى العالم</h2>
+<p>العراق أكثر من وجهة سياحية.. إنه تاريخ الإنسانية</p>
 </div>
-<div class="card">
-<h3>رؤيتنا</h3>
-<p>تقديم دليل سياحي رقمي يعرّف الزائر بجمال العراق وتاريخه وتراثه، ويساعده على اكتشاف المحافظات والمعالم الثقافية بطريقة سهلة.</p>
-<h3>مميزات الموقع</h3>
-<p>واجهة عربية، تصميم مناسب للهاتف، معلومات تاريخية، بحث عن المحافظات، وحاسبات تساعد على التخطيط.</p>
+<div class="tool">
+<p>نهدف إلى تقديم صورة جميلة عن العراق، وتعريف الزوار بمدنه وآثاره وطبيعته
+وثقافته، وتشجيع اكتشاف التنوع الحضاري والإنساني الذي يميز بلاد الرافدين.</p>
+<p>أهلاً بكل من يريد أن يكتشف العراق 🇮🇶</p>
 </div>
 </section>
+
+<section class="wrap">
+<div class="heading">
+<h2>مصادر ومراجع مفيدة</h2>
+<p>روابط للاطلاع على المعلومات الرسمية</p>
+</div>
+<a class="source" href="https://www.tourism.gov.iq/en/" target="_blank" rel="noopener">
+<strong>وزارة الثقافة والسياحة والآثار</strong><br>
+<span class="muted">الأخبار والوجهات السياحية العراقية</span></a>
+<a class="source" href="https://whc.unesco.org/en/statesparties/IQ/" target="_blank" rel="noopener">
+<strong>اليونسكو – مواقع التراث العالمي في العراق</strong><br>
+<span class="muted">المواقع المدرجة على قائمة التراث العالمي</span></a>
+<a class="source" href="https://cbi.iq/" target="_blank" rel="noopener">
+<strong>البنك المركزي العراقي</strong><br>
+<span class="muted">النشرات والبيانات الرسمية للعملات</span></a>
+</section>
+</main>
 
 <footer>
 <div class="logo">DAL | دليل العراق</div>
-<p>صُنع بحب من أجل العراق 🇮🇶</p>
+<p>من أرض الرافدين إلى العالم.. أهلاً بكم في العراق.</p>
 <p>إعداد وتصميم: <strong>منتظر علي ربح</strong></p>
-<p>الرابع العلمي - الشعبة دال</p>
+<p>الرابع العلمي – الشعبة دال</p>
 <p>© 2026 DAL Iraq Guide</p>
 </footer>
 
 <script>
 const cities=[
-["بغداد","عاصمة العراق ومركزه الثقافي والتاريخي."],
-["البصرة","مدينة جنوبية تشتهر بشط العرب والنخيل."],
-["نينوى","تضم الموصل ومواقع الحضارة الآشورية."],
-["أربيل","مدينة تاريخية تشتهر بقلعتها."],
-["السليمانية","مدينة ثقافية تحيط بها الطبيعة والجبال."],
-["دهوك","تتميز بالجبال والمناطق الطبيعية."],
-["كركوك","مدينة متنوعة الثقافات والتاريخ."],
-["الأنبار","محافظة واسعة تضم مواقع طبيعية وتاريخية."],
+["بغداد","عاصمة العراق، تجمع بين التاريخ والحياة الثقافية."],
+["البصرة","مدينة شط العرب والنخيل والموروث البحري."],
+["نينوى","موطن الموصل وآثار الحضارة الآشورية."],
+["أربيل","مدينة تاريخية تشتهر بقلعتها القديمة."],
+["السليمانية","مدينة الثقافة والجبال والطبيعة."],
+["دهوك","مناظر جبلية ومناطق طبيعية جميلة."],
+["كركوك","مدينة متعددة الثقافات والتراث."],
+["الأنبار","مساحات واسعة ومناطق طبيعية على الفرات."],
 ["بابل","موطن آثار الحضارة البابلية."],
-["كربلاء","مدينة ذات مكانة دينية وتاريخية."],
-["النجف","مدينة تاريخية تضم معالم دينية وثقافية."],
-["واسط","محافظة ذات إرث تاريخي وزراعي."],
-["القادسية","محافظة عراقية مركزها الديوانية."],
-["المثنى","تضم مدينة السماوة ومناطق صحراوية."],
+["كربلاء","مدينة ذات تاريخ ومكانة دينية."],
+["النجف","مدينة العلم والتراث والتاريخ."],
+["واسط","تاريخ عريق ومناطق زراعية."],
+["القادسية","مركزها مدينة الديوانية."],
+["المثنى","تضم السماوة ومناطق صحراوية."],
 ["ذي قار","تضم مدينة أور الأثرية."],
-["ميسان","تشتهر بالأهوار والطبيعة المائية."],
-["ديالى","تتميز بالبساتين والأنهار."],
-["صلاح الدين","تضم مواقع تاريخية ومدناً عريقة."]
+["ميسان","من مناطق الأهوار والطبيعة المائية."],
+["ديالى","تشتهر بالبساتين والأنهار."],
+["صلاح الدين","تضم سامراء ومعالم تاريخية."]
 ];
-function showCities(list){
-document.getElementById("cityGrid").innerHTML=list.map(c=>
-`<div class="card"><div class="emoji">📍</div><h3>${c[0]}</h3><p>${c[1]}</p></div>`
-).join("");
+function renderCities(items){
+document.getElementById("cityGrid").innerHTML=items.length?
+items.map(c=>`<article class="card"><div class="cardbody">
+<h3>📍 ${c[0]}</h3><p>${c[1]}</p>
+<a class="btn secondary" target="_blank" rel="noopener"
+href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c[0]+" Iraq")}">استكشف المدينة</a>
+</div></article>`).join(""):"<p>لم نعثر على المحافظة.</p>";
 }
-function searchCities(){
+function filterCities(){
 let q=document.getElementById("citySearch").value.trim();
-showCities(cities.filter(c=>c[0].includes(q)));
+renderCities(cities.filter(c=>c[0].includes(q)));
 }
-function budget(){
+function calculateBudget(){
 let d=Number(document.getElementById("days").value);
 let a=Number(document.getElementById("daily").value);
+let p=Number(document.getElementById("people").value);
 let out=document.getElementById("budgetResult");
-if(!Number.isFinite(d)||!Number.isFinite(a)||d<1||a<0){out.textContent="أدخل قيماً صحيحة.";return}
-out.textContent="الميزانية التقديرية: "+(d*a).toLocaleString("en-US")+" دينار عراقي";
+if(!Number.isFinite(d)||!Number.isFinite(a)||!Number.isFinite(p)||d<1||a<0||p<1){
+out.textContent="يرجى إدخال أرقام صحيحة.";return;
 }
-function taxi(){
-let d=Number(document.getElementById("distance").value);
-let r=Number(document.getElementById("rate").value);
+out.textContent="المجموع التقديري: "+(d*a*p).toLocaleString("en-US")+" دينار عراقي";
+}
+function calculateTaxi(){
+let d=Number(document.getElementById("km").value);
+let r=Number(document.getElementById("fare").value);
 let out=document.getElementById("taxiResult");
-if(!Number.isFinite(d)||!Number.isFinite(r)||d<0||r<0){out.textContent="أدخل قيماً صحيحة.";return}
-out.textContent="التكلفة الافتراضية: "+(d*r).toLocaleString("en-US")+" دينار";
+if(!Number.isFinite(d)||!Number.isFinite(r)||d<0||r<0){
+out.textContent="يرجى إدخال أرقام صحيحة.";return;
 }
-function phrases(){
-let l=document.getElementById("language").value;
-let data={
-en:["Hello — مرحباً","Thank you — شكراً","Where is the hotel? — أين الفندق؟","How much does it cost? — كم السعر؟"],
-fr:["Bonjour — مرحباً","Merci — شكراً","Où est l'hôtel ? — أين الفندق؟","Combien ça coûte ? — كم السعر؟"],
-de:["Hallo — مرحباً","Danke — شكراً","Wo ist das Hotel? — أين الفندق؟","Wie viel kostet das? — كم السعر؟"]
-};
-document.getElementById("phrasesResult").innerHTML=data[l].map(x=>"<p>"+x+"</p>").join("");
+out.textContent="التقدير الحسابي: "+(d*r).toLocaleString("en-US")+" دينار";
 }
-showCities(cities);
-phrases();
+let english=false;
+function toggleLang(){
+english=!english;
+document.documentElement.lang=english?"en":"ar";
+document.documentElement.dir=english?"ltr":"rtl";
+document.querySelector(".hero h1").textContent=english?
+"Iraq... A Civilization Without End":"العراق.. حضارة لا تنتهي";
+document.querySelector(".hero p").textContent=english?
+"From Babylon to the marshes, discover the history and beauty of Iraq.":
+"من بابل إلى الأهوار، ومن جبال كردستان إلى شط العرب.. اكتشف أرض التاريخ وكرم الضيافة.";
+}
+renderCities(cities);
 </script>
 </body>
 </html>
