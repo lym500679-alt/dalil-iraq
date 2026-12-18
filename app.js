@@ -1,9 +1,12 @@
 
 "use strict";
 
-/* دليل العراق | DAL
-   تطبيق إرشادي سياحي ثابت دون خادم
-*/
+/* =================================
+   DAL | دليل العراق السياحي
+   الإصدار المحسّن
+================================= */
+
+/* المحافظات العراقية */
 
 const governorates = [
   ["بغداد", "العاصمة العراقية ومركز التاريخ والحياة الحديثة.", "baghdad.jpg"],
@@ -20,11 +23,14 @@ const governorates = [
   ["كربلاء", "مدينة ذات مكانة دينية وتاريخية.", "karbala.jpg"],
   ["النجف", "مدينة العلم والتراث والمعالم التاريخية.", "najaf.jpg"],
   ["القادسية", "أرض الديوانية والمواقع التراثية.", "qadisiyah.jpg"],
-  ["المثنى", "البادية العراقية ومواقع أور التاريخية القريبة.", "muthanna.jpg"],
+  ["المثنى", "البادية العراقية والمواقع التاريخية.", "muthanna.jpg"],
   ["ذي قار", "موطن مدينة أور وآثار سومر.", "dhiqar.jpg"],
   ["ميسان", "الأهوار والطبيعة المائية والتراث.", "maysan.jpg"],
-  ["واسط", "مدينة الكوت وأرض زراعية على دجلة.", "wasit.jpg"]
+  ["واسط", "مدينة الكوت وأرض زراعية على دجلة.", "wasit.jpg"],
+  ["حلبجة", "مدينة تاريخية وطبيعة جبلية وتراث كردستاني.", "halabja.jpg"]
 ];
+
+/* المعالم السياحية والأثرية */
 
 const landmarks = [
   ["بابل الأثرية", "بابل", "آثار الحضارة البابلية القديمة.", "babylon.jpg"],
@@ -33,7 +39,7 @@ const landmarks = [
   ["المدرسة المستنصرية", "بغداد", "صرح تاريخي من العمارة الإسلامية.", "mustansiriya.jpg"],
   ["ملوية سامراء", "صلاح الدين", "مئذنة تاريخية مميزة في سامراء.", "samarra.jpg"],
   ["الأهوار العراقية", "ذي قار وميسان والبصرة", "بيئة طبيعية وثقافية فريدة.", "marshes.jpg"],
-  ["مدينة الحضر", "نينوى", "مدينة أثرية تعكس حضارة قديمة.", "h atra.jpg"],
+  ["مدينة الحضر", "نينوى", "مدينة أثرية تعكس حضارة قديمة.", "hatra.jpg"],
   ["الجامع النوري", "نينوى", "معلم تاريخي معروف في الموصل.", "nouri-mosque.jpg"],
   ["شط العرب", "البصرة", "ملتقى دجلة والفرات في جنوب العراق.", "shatt-al-arab.jpg"]
 ];
@@ -45,23 +51,42 @@ const landmarkGrid = document.getElementById("landmarkGrid");
 const citySearch = document.getElementById("citySearch");
 const landmarkSearch = document.getElementById("landmarkSearch");
 
+/* إنشاء عنصر آمن */
+
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
 
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
 
   return element;
 }
 
-/* إنشاء بطاقة مكان */
+/* توحيد الحروف العربية للبحث */
 
-function createPlaceCard(item, type) {
+function normalizeArabic(value) {
+  return String(value)
+    .trim()
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/ـ/g, "");
+}
+
+/* إنشاء بطاقة محافظة أو معلم */
+
+function createPlaceCard(item) {
   const [name, location, description, imageName] = item;
 
   const card = createElement("article", "place-card");
-  const image = document.createElement("img");
 
+  const image = document.createElement("img");
   image.className = "place-image";
   image.src = "images/" + imageName;
   image.alt = name;
@@ -73,79 +98,77 @@ function createPlaceCard(item, type) {
       "image-placeholder",
       "🇮🇶"
     );
+
     placeholder.setAttribute("role", "img");
     placeholder.setAttribute("aria-label", "الصورة غير متوفرة");
+
     image.replaceWith(placeholder);
   }, { once: true });
 
   const body = createElement("div", "place-body");
+
   const title = createElement("h3", "", name);
   const place = createElement("p", "", location);
-  const descriptionText = createElement("p", "", description);
+  const details = createElement("p", "", description);
 
   const mapLink = document.createElement("a");
+
   mapLink.className = "place-link";
   mapLink.textContent = "عرض الموقع على الخريطة ←";
+
   mapLink.href =
     "https://www.openstreetmap.org/search?query=" +
     encodeURIComponent(name + " " + location + " Iraq");
+
   mapLink.target = "_blank";
   mapLink.rel = "noopener noreferrer";
 
-  body.append(title, place, descriptionText, mapLink);
+  body.append(title, place, details, mapLink);
   card.append(image, body);
 
   return card;
 }
 
-/* عرض المحافظات */
+/* عرض البطاقات */
 
-function renderGovernorates(items) {
-  if (!cityGrid) return;
+function renderPlaces(container, items, emptyMessage) {
+  if (!container) return;
 
-  cityGrid.replaceChildren();
+  container.replaceChildren();
 
   if (items.length === 0) {
-    cityGrid.append(
-      createElement("p", "empty-message", "لم نعثر على محافظة بهذا الاسم.")
+    container.append(
+      createElement("p", "empty-message", emptyMessage)
     );
     return;
   }
 
   items.forEach(item => {
-    cityGrid.append(createPlaceCard(item, "city"));
+    container.append(createPlaceCard(item));
   });
+}
+
+/* عرض المحافظات */
+
+function renderGovernorates(items) {
+  renderPlaces(
+    cityGrid,
+    items,
+    "لم نعثر على محافظة بهذا الاسم."
+  );
 }
 
 /* عرض المعالم */
 
 function renderLandmarks(items) {
-  if (!landmarkGrid) return;
-
-  landmarkGrid.replaceChildren();
-
-  if (items.length === 0) {
-    landmarkGrid.append(
-      createElement("p", "empty-message", "لم نعثر على معلم بهذا الاسم.")
-    );
-    return;
-  }
-
-  items.forEach(item => {
-    landmarkGrid.append(createPlaceCard(item, "landmark"));
-  });
+  renderPlaces(
+    landmarkGrid,
+    items,
+    "لم نعثر على معلم بهذا الاسم."
+  );
 }
 
-/* البحث */
-
-function normalizeArabic(value) {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي");
-}
+/* البحث عن المحافظات */
 
 if (citySearch) {
   citySearch.addEventListener("input", () => {
@@ -159,6 +182,8 @@ if (citySearch) {
   });
 }
 
+/* البحث عن المعالم */
+
 if (landmarkSearch) {
   landmarkSearch.addEventListener("input", () => {
     const query = normalizeArabic(landmarkSearch.value);
@@ -171,26 +196,38 @@ if (landmarkSearch) {
   });
 }
 
-/* حاسبة الميزانية */
+/* حاسبة ميزانية الرحلة */
 
-const calculateButton = document.getElementById("calculateBudget");
-const budgetResult = document.getElementById("budgetResult");
+const calculateButton =
+  document.getElementById("calculateBudget");
+
+const budgetResult =
+  document.getElementById("budgetResult");
 
 if (calculateButton && budgetResult) {
   calculateButton.addEventListener("click", () => {
-    const days = Number(document.getElementById("tripDays")?.value);
-    const dailyCost = Number(document.getElementById("dailyCost")?.value);
-    const travellers = Number(document.getElementById("travellers")?.value);
+    const daysInput = document.getElementById("tripDays");
+    const costInput = document.getElementById("dailyCost");
+    const travellersInput = document.getElementById("travellers");
 
-    if (
-      !Number.isSafeInteger(days) ||
-      !Number.isSafeInteger(travellers) ||
-      !Number.isFinite(dailyCost) ||
-      days < 1 || days > 365 ||
-      travellers < 1 || travellers > 100 ||
-      dailyCost < 0 || dailyCost > 100000000
-    ) {
-      budgetResult.textContent = "يرجى إدخال أرقام صحيحة ضمن الحدود الموضحة.";
+    const days = Number(daysInput?.value);
+    const dailyCost = Number(costInput?.value);
+    const travellers = Number(travellersInput?.value);
+
+    const valid =
+      Number.isSafeInteger(days) &&
+      Number.isSafeInteger(travellers) &&
+      Number.isFinite(dailyCost) &&
+      days >= 1 &&
+      days <= 365 &&
+      travellers >= 1 &&
+      travellers <= 100 &&
+      dailyCost >= 0 &&
+      dailyCost <= 100000000;
+
+    if (!valid) {
+      budgetResult.textContent =
+        "يرجى إدخال معلومات صحيحة ضمن الحدود المحددة.";
       return;
     }
 
@@ -200,14 +237,16 @@ if (calculateButton && budgetResult) {
       "الميزانية التقديرية: " +
       total.toLocaleString("en-US") +
       " دينار عراقي";
-
   });
 }
 
 /* قائمة الهاتف */
 
-const menuToggle = document.querySelector(".menu-toggle");
-const mainNav = document.getElementById("mainNav");
+const menuToggle =
+  document.querySelector(".menu-toggle");
+
+const mainNav =
+  document.getElementById("mainNav");
 
 if (menuToggle && mainNav) {
   menuToggle.setAttribute("aria-expanded", "false");
@@ -215,13 +254,20 @@ if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = mainNav.classList.toggle("open");
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+      );
     });
   });
 }
@@ -231,5 +277,4 @@ if (menuToggle && mainNav) {
 renderGovernorates(governorates);
 renderLandmarks(landmarks);
 
-console.info("DAL | دليل العراق جاهز للعمل.");
-
+console.info("DAL: تم تشغيل دليل العراق بنجاح.");
