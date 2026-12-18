@@ -1,642 +1,532 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#073b32">
-<meta name="description" content="دليل العراق DAL - دليلك السياحي لاكتشاف المحافظات والمعالم والتراث العراقي.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071d19">
+<meta name="description" content="دليل العراق DAL - اكتشف المدن والآثار والطبيعة والتراث العراقي وخطط رحلتك.">
 <title>دليل العراق | DAL</title>
 
 <style>
-:root {
-  --green:#073b32;
-  --green2:#0d5948;
+:root{
+  --bg:#071d19;
+  --panel:#102923;
+  --panel2:#17372e;
   --gold:#d7b56d;
-  --cream:#f7f5ef;
-  --white:#fff;
-  --text:#24332d;
-  --muted:#748078;
-  --border:#e8e3d7;
-  --shadow:0 12px 35px rgba(0,0,0,.08);
+  --cream:#f4eddf;
+  --muted:#b6c4ba;
+  --line:#ffffff18;
+  --green:#2c8064;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  line-height:1.8;
+  margin:0;background:var(--bg);color:var(--cream);
+  font-family:Tahoma,Arial,sans-serif;line-height:1.8
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:min(1120px,92%);margin:auto}
-.site-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(7,59,50,.97);
-  color:white;border-bottom:1px solid #ffffff22;
-  backdrop-filter:blur(12px)
+a{color:inherit;text-decoration:none}
+.container{width:min(1150px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#071d19ed;backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)
 }
-.header-inner{
-  min-height:75px;display:flex;
-  align-items:center;justify-content:space-between;gap:15px
+.nav{
+  min-height:70px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px
 }
-.brand{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:19px}
-.brand-mark{
-  width:43px;height:43px;display:grid;place-items:center;
-  border:2px solid var(--gold);border-radius:13px;color:var(--gold);
-  font-size:22px
+.logo{font-size:21px;font-weight:bold;color:var(--gold)}
+.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px}
+.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--gold)}
+.btn{
+  border:1px solid var(--gold);background:var(--gold);
+  color:#17241d;padding:10px 17px;border-radius:10px;
+  font-weight:bold
 }
-nav{display:flex;gap:18px;align-items:center}
-nav a{font-size:13px;color:#f1eee5}
-nav a:hover{color:var(--gold)}
-.header-actions{display:flex;gap:8px;align-items:center}
-.icon-btn{
-  background:transparent;border:1px solid #ffffff55;
-  color:white;border-radius:9px;padding:8px 11px
-}
+.btn.secondary{background:transparent;color:var(--gold)}
 .menu-btn{display:none}
 .hero{
-  min-height:570px;display:flex;align-items:center;
-  position:relative;overflow:hidden;color:white;
-  background:
-   radial-gradient(ellipse at 75% 20%,#d7b56d33,transparent 40%),
-   linear-gradient(120deg,#061d18,#0b493b 65%,#142b24)
+  min-height:510px;display:flex;align-items:center;
+  background:linear-gradient(90deg,#071d19ef,#071d19a8,#071d1940),
+  url("images/iraq.jpg") center/cover;
+  border-bottom:1px solid var(--line)
 }
-.hero:after{
-  content:"𒀭";position:absolute;left:7%;bottom:-100px;
-  font-size:360px;color:#ffffff08;pointer-events:none
+.hero-content{max-width:680px;padding:70px 0}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(34px,7vw,65px);line-height:1.25;margin:12px 0}
+.hero p{color:#e0e4dc;max-width:570px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.searchbar{
+  display:flex;gap:10px;margin-top:30px;
+  background:#ffffff12;padding:9px;border:1px solid #ffffff2b;
+  border-radius:14px;max-width:600px
 }
-.hero-content{position:relative;z-index:1;padding:80px 0;max-width:750px}
-.eyebrow{color:var(--gold);font-size:14px;font-weight:bold}
-.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.35;margin:18px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#e1e9e3;font-size:17px;max-width:650px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{
-  display:inline-flex;justify-content:center;align-items:center;
-  border:1px solid var(--gold);background:var(--gold);
-  color:#14241d;padding:11px 22px;border-radius:11px;
-  font-weight:bold;transition:.2s
+.searchbar input{
+  flex:1;min-width:0;background:transparent;border:0;
+  outline:0;color:white;padding:8px
 }
-.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.btn-outline{background:transparent;color:white;border-color:#ffffff88}
-.section{padding:72px 0}
-.white-section{background:white}
-.section-title{text-align:center;margin-bottom:32px}
-.section-title h2{font-size:clamp(25px,4vw,36px);color:var(--green)}
-.section-title p{color:var(--muted);max-width:700px;margin:8px auto 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
-.stat{
-  padding:22px;text-align:center;border-radius:16px;
-  background:var(--cream);border:1px solid var(--border)
+.searchbar input::placeholder{color:#d2d7d1}
+section{padding:65px 0}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:25px
 }
-.stat strong{display:block;color:var(--green);font-size:25px}
-.stat span{font-size:13px;color:var(--muted)}
-.search{
-  width:100%;max-width:580px;display:block;margin:0 auto 25px;
-  padding:14px 17px;border:1px solid var(--border);
-  border-radius:12px;background:white;outline:none
+.section-head h2{font-size:27px;margin:0}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.gold{color:var(--gold)}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px
 }
-.search:focus,input:focus,select:focus{border-color:var(--gold);outline:2px solid #d7b56d33}
-.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
-.filter{
-  border:1px solid var(--border);border-radius:30px;
-  padding:7px 15px;background:white;color:var(--green)
-}
-.filter.active{background:var(--green);color:white;border-color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{
-  background:white;border:1px solid var(--border);
-  border-radius:17px;overflow:hidden;box-shadow:var(--shadow);
-  transition:.2s
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;transition:.25s
 }
-.card:hover{transform:translateY(-4px)}
-.card-visual{
-  height:145px;display:grid;place-items:center;
-  font-size:55px;color:white;
-  background:linear-gradient(135deg,#0b493b,#b18a4b)
+.card:hover{transform:translateY(-4px);border-color:#d7b56d88}
+.card img{
+  width:100%;height:190px;object-fit:cover;display:block;
+  background:var(--panel2)
 }
-.card-content{padding:18px}
-.card h3{color:var(--green);font-size:18px;margin-bottom:5px}
-.card p{font-size:13px;color:var(--muted)}
-.card .btn{margin-top:13px;padding:8px 13px;font-size:12px}
+.card-body{padding:17px}
+.card h3{margin:0 0 7px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:13px}
 .tag{
-  display:inline-block;background:#f3eddf;color:#81632e;
-  border-radius:20px;padding:3px 9px;font-size:11px;margin-bottom:8px
+  display:inline-block;color:var(--gold);font-size:11px;
+  border:1px solid #d7b56d55;border-radius:20px;
+  padding:3px 10px;margin-bottom:9px
 }
-.dark-section{background:var(--green);color:white}
-.dark-section .section-title h2{color:var(--gold)}
-.dark-section .section-title p{color:#d7e1da}
-.calculator{
-  display:grid;grid-template-columns:1fr 1fr;gap:20px
+.card-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;margin-top:15px
 }
-.panel{
-  background:white;color:var(--text);border-radius:17px;
-  padding:25px;box-shadow:var(--shadow)
+.text-btn{color:var(--gold);background:none;border:0;padding:5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{
+  background:var(--panel);color:var(--muted);
+  border:1px solid var(--line);border-radius:30px;
+  padding:7px 15px;font-size:12px
 }
-.panel h3{color:var(--green);margin-bottom:15px}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
-input,select{
-  width:100%;padding:12px;border:1px solid var(--border);
-  border-radius:10px;background:white;color:var(--text)
+.filter.active{background:var(--gold);color:#17241d}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-top:-35px;position:relative
 }
-.panel .btn{width:100%;margin-top:18px}
+.stat{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;text-align:center;padding:17px
+}
+.stat strong{display:block;font-size:25px;color:var(--gold)}
+.stat span{font-size:12px;color:var(--muted)}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px
+}
+.feature{
+  padding:22px;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px
+}
+.feature .emoji{font-size:27px}
+.feature h3{margin:8px 0 4px}
+.feature p{font-size:13px;color:var(--muted);margin:0}
+.tool-panel{
+  background:linear-gradient(135deg,#17372e,#102923);
+  border:1px solid var(--line);padding:25px;border-radius:18px
+}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.field input,.field select{
+  width:100%;padding:12px;background:#071d19;color:white;
+  border:1px solid var(--line);border-radius:9px;outline:none
+}
 .result{
-  background:#f2f0e7;border-radius:12px;padding:18px;
-  min-height:100px;color:var(--green);font-weight:bold;margin-top:10px
+  margin-top:17px;padding:16px;border-radius:12px;
+  background:#071d19;color:var(--gold);font-size:20px;font-weight:bold
 }
-.note{
-  margin-top:20px;padding:15px 17px;
-  background:#f4efdf;border-right:4px solid var(--gold);
-  border-radius:9px;font-size:13px;color:#5b503a
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.check{
+  background:var(--panel);padding:12px;border-radius:10px;
+  border:1px solid var(--line);font-size:14px
 }
-.info-card{padding:22px;background:white;border:1px solid var(--border);border-radius:16px}
-.info-card .emoji{font-size:32px}
-.info-card h3{color:var(--green);margin:8px 0}
-.info-card p{font-size:13px;color:var(--muted)}
-.checklist{display:grid;gap:12px;max-width:700px;margin:auto}
-.check-item{
-  display:flex;gap:12px;align-items:center;
-  padding:13px;background:white;border:1px solid var(--border);border-radius:10px
+.check input{accent-color:var(--gold);margin-left:8px}
+.notice{
+  border-right:3px solid var(--gold);padding:13px 16px;
+  background:#d7b56d12;color:var(--muted);font-size:13px;
+  border-radius:8px
 }
-.check-item input{width:19px;height:19px;accent-color:var(--green)}
-.sources{display:grid;gap:12px;max-width:800px;margin:auto}
-.sources a{
-  display:block;background:white;padding:14px 17px;
-  border:1px solid var(--border);border-radius:11px;
-  color:var(--green);font-weight:bold
+footer{
+  border-top:1px solid var(--line);padding:35px 0;
+  color:var(--muted);font-size:13px
 }
-.sources a:hover{border-color:var(--gold)}
-footer{background:#061f19;color:#dce5df;text-align:center;padding:35px 0}
-footer strong{color:var(--gold);font-size:22px}
-footer p{font-size:13px;margin-top:7px}
-.muted{color:var(--muted);font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:25px;grid-column:1/-1}
-.hidden{display:none!important}
-#topBtn{
-  position:fixed;bottom:20px;left:18px;z-index:50;
-  border:0;border-radius:50%;width:45px;height:45px;
-  background:var(--gold);color:var(--green);font-size:20px;
-  box-shadow:var(--shadow);display:none
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#000b;align-items:center;justify-content:center;padding:15px
 }
-#topBtn.show{display:block}
-[dir="ltr"] .note{border-right:0;border-left:4px solid var(--gold)}
-[dir="ltr"] body{text-align:left}
-@media(max-width:850px){
-  .menu-btn{display:block}
-  nav{
-    display:none;position:absolute;top:75px;right:0;left:0;
-    background:var(--green);padding:18px 5%;
-    flex-direction:column;align-items:stretch
-  }
-  nav.open{display:flex}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modal.show{display:flex}
+.modal-box{
+  width:min(600px,100%);max-height:85vh;overflow:auto;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:22px
 }
-@media(max-width:560px){
+.modal-box img{width:100%;max-height:260px;object-fit:cover;border-radius:10px}
+.close{float:left;background:none;border:0;color:var(--gold);font-size:25px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+.top{
+  position:fixed;bottom:18px;left:18px;border:0;
+  background:var(--gold);color:#17241d;width:43px;height:43px;
+  border-radius:50%;font-size:20px
+}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  .navlinks{display:none;position:absolute;top:70px;right:0;left:0;
+    background:var(--bg);padding:20px;flex-direction:column;align-items:stretch}
+  .navlinks.open{display:flex}
+  .menu-btn{display:block;background:none;border:1px solid var(--line);
+    color:var(--gold);padding:7px 11px;border-radius:8px}
+  .grid,.feature-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
   .hero{min-height:490px}
-  .hero-content{padding:65px 0}
-  .hero h1{font-size:39px}
-  .hero p{font-size:15px}
-  .section{padding:55px 0}
-  .grid,.stats,.calculator{grid-template-columns:1fr}
-  .card-visual{height:165px}
-  .panel{padding:19px}
-  .brand{font-size:15px}
+}
+@media(max-width:480px){
+  .grid,.feature-grid,.form-grid,.checklist{grid-template-columns:1fr}
+  .section-head{align-items:start;flex-direction:column}
+  .card img{height:205px}
 }
 </style>
 </head>
 
 <body>
-
-<header class="site-header">
- <div class="container header-inner">
-  <a class="brand" href="#home">
-   <span class="brand-mark">د</span>
-   <span>دليل العراق | DAL</span>
-  </a>
-  <nav id="navigation">
-   <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-   <a href="#governorates" data-ar="المحافظات" data-en="Governorates">المحافظات</a>
-   <a href="#landmarks" data-ar="المعالم" data-en="Landmarks">المعالم</a>
-   <a href="#budget" data-ar="الميزانية" data-en="Budget">الميزانية</a>
-   <a href="#guide" data-ar="دليل المسافر" data-en="Travel Guide">دليل المسافر</a>
-   <a href="#sources" data-ar="المصادر" data-en="Sources">المصادر</a>
-  </nav>
-  <div class="header-actions">
-   <button class="icon-btn" id="languageBtn" type="button">EN</button>
-   <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة">☰</button>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">دليل العراق <small>DAL · IRAQ GUIDE</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    <nav class="navlinks" id="navLinks">
+      <a href="#discover">اكتشف العراق</a>
+      <a href="#governorates">المحافظات</a>
+      <a href="#tools">خطط رحلتك</a>
+      <a href="#tips">معلومات مهمة</a>
+      <button class="btn secondary" id="langBtn">English</button>
+    </nav>
   </div>
- </div>
 </header>
 
 <main>
-<section class="hero" id="home">
- <div class="container hero-content">
-  <span class="eyebrow">أرض الحضارات والتاريخ</span>
-  <h1>اكتشف العراق<br><span>من الشمال إلى الجنوب</span></h1>
-  <p>رحلتك تبدأ من هنا. استكشف المدن العراقية والمعالم الأثرية والطبيعة والتراث في دليل سياحي واحد.</p>
-  <div class="actions">
-   <a class="btn" href="#governorates">اكتشف المحافظات</a>
-   <a class="btn btn-outline" href="#landmarks">استكشف المعالم</a>
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow" id="heroEyebrow">اكتشف حضارة تمتد لآلاف السنين</div>
+    <h1 id="heroTitle">العراق.. حكاية أرض<br><span class="gold">لا تشبه أي مكان</span></h1>
+    <p id="heroDesc">من آثار بابل وأور إلى أهوار الجنوب وجبال الشمال. دليلك لاكتشاف أجمل الأماكن والتخطيط لرحلتك في العراق.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#discover" id="discoverBtn">ابدأ الاستكشاف ←</a>
+      <a class="btn secondary" href="#tools" id="planBtn">خطط لرحلتك</a>
+    </div>
+    <div class="searchbar">
+      <input id="searchInput" type="search" placeholder="ابحث عن مدينة أو معلم سياحي...">
+      <button class="btn" id="searchBtn">بحث</button>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="section white-section">
- <div class="container">
-  <div class="section-title">
-   <h2>العراق يستحق أن تكتشفه</h2>
-   <p>من حضارات سومر وبابل إلى المدن الحديثة، يقدم العراق تنوعاً تاريخياً وثقافياً وطبيعياً.</p>
+<div class="container stats">
+  <div class="stat"><strong>19</strong><span>محافظة عراقية</span></div>
+  <div class="stat"><strong>آلاف</strong><span>سنوات من الحضارة</span></div>
+  <div class="stat"><strong>4</strong><span>أنواع من التجارب</span></div>
+  <div class="stat"><strong>DAL</strong><span>دليلك إلى العراق</span></div>
+</div>
+
+<section id="discover">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>وجهات تستحق الزيارة</h2><p>أماكن مختارة من مختلف أنحاء العراق</p></div>
+      <span class="gold">اكتشف · تعرّف · خطط</span>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="الكل">الكل</button>
+      <button class="filter" data-filter="آثار">آثار</button>
+      <button class="filter" data-filter="طبيعة">طبيعة</button>
+      <button class="filter" data-filter="مدن">مدن</button>
+      <button class="filter" data-filter="تراث">تراث</button>
+    </div>
+    <div class="grid" id="placesGrid"></div>
   </div>
-  <div class="stats">
-   <div class="stat"><strong>19</strong><span>محافظة عراقية</span></div>
-   <div class="stat"><strong>آلاف السنين</strong><span>من التاريخ والحضارة</span></div>
-   <div class="stat"><strong>DAL</strong><span>دليلك لاستكشاف العراق</span></div>
-  </div>
- </div>
 </section>
 
-<section class="section" id="governorates">
- <div class="container">
-  <div class="section-title">
-   <h2>محافظات العراق</h2>
-   <p>اكتشف المحافظات العراقية وتعرّف على طبيعة كل مدينة وما يميزها.</p>
+<section id="governorates">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>محافظات العراق</h2><p>تعرّف على محافظات بلد الحضارات</p></div>
+    </div>
+    <div class="grid" id="governoratesGrid"></div>
   </div>
-  <input class="search" id="citySearch" type="search" placeholder="ابحث عن محافظة عراقية..." aria-label="البحث عن محافظة">
-  <div class="grid" id="cityGrid"></div>
- </div>
 </section>
 
-<section class="section white-section" id="landmarks">
- <div class="container">
-  <div class="section-title">
-   <h2>معالم العراق التاريخية</h2>
-   <p>تعرف على المواقع الأثرية والتراثية التي تمثل تاريخ العراق العريق.</p>
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>أكثر من مجرد دليل سياحي</h2><p>أدوات تساعدك على تنظيم رحلتك</p></div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><div class="emoji">🧭</div><h3>اكتشف الأماكن</h3><p>تعرّف على المدن والمعالم التاريخية والطبيعية.</p></article>
+      <article class="feature"><div class="emoji">💰</div><h3>احسب ميزانيتك</h3><p>قدّر مصاريف النقل والطعام والإقامة والأنشطة.</p></article>
+      <article class="feature"><div class="emoji">🗺️</div><h3>افتح الخريطة</h3><p>انتقل إلى خرائط المواقع لتتعرف على الاتجاهات.</p></article>
+      <article class="feature"><div class="emoji">📋</div><h3>قائمة التجهيز</h3><p>جهّز احتياجاتك قبل الانطلاق.</p></article>
+      <article class="feature"><div class="emoji">🌐</div><h3>لغتان</h3><p>واجهة عربية وإنجليزية للزوار.</p></article>
+      <article class="feature"><div class="emoji">🏛️</div><h3>تراث العراق</h3><p>نافذة على تاريخ العراق وتنوعه الثقافي.</p></article>
+    </div>
   </div>
-  <div class="filters" id="landmarkFilters">
-   <button class="filter active" data-filter="all">الكل</button>
-   <button class="filter" data-filter="archaeology">آثار</button>
-   <button class="filter" data-filter="nature">طبيعة</button>
-   <button class="filter" data-filter="heritage">تراث</button>
-  </div>
-  <input class="search" id="landmarkSearch" type="search" placeholder="ابحث عن معلم أثري..." aria-label="البحث عن معلم">
-  <div class="grid" id="landmarkGrid"></div>
- </div>
 </section>
 
-<section class="section dark-section" id="budget">
- <div class="container">
-  <div class="section-title">
-   <h2>حاسبة ميزانية الرحلة</h2>
-   <p>احسب تقديراً لمصاريف رحلتك حسب الأرقام التي تدخلها.</p>
+<section id="tools">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>حاسبة ميزانية الرحلة</h2><p>احسب تقديراً أولياً لمصاريف رحلتك بالدينار العراقي</p></div>
+    </div>
+    <div class="tool-panel">
+      <div class="form-grid">
+        <div class="field"><label for="people">عدد الأشخاص</label><input id="people" type="number" min="1" max="30" value="2"></div>
+        <div class="field"><label for="days">عدد الأيام</label><input id="days" type="number" min="1" max="90" value="3"></div>
+        <div class="field"><label for="transport">النقل للشخص / اليوم (د.ع)</label><input id="transport" type="number" min="0" value="15000"></div>
+        <div class="field"><label for="food">الطعام للشخص / اليوم (د.ع)</label><input id="food" type="number" min="0" value="20000"></div>
+        <div class="field"><label for="stay">الإقامة لليلة (د.ع)</label><input id="stay" type="number" min="0" value="60000"></div>
+        <div class="field"><label for="activities">الأنشطة والمصاريف الأخرى (د.ع)</label><input id="activities" type="number" min="0" value="30000"></div>
+      </div>
+      <button class="btn" style="margin-top:17px" id="calculateBtn">احسب الميزانية</button>
+      <div class="result" id="budgetResult" aria-live="polite">التكلفة التقديرية: 0 د.ع</div>
+      <p class="notice">هذه الحاسبة تقديرية فقط. أدخل الأسعار التي تحصل عليها من الفنادق ومقدمي خدمات النقل والمطاعم قبل السفر. لا تمثل الأرقام أسعاراً رسمية أو محدثة.</p>
+    </div>
   </div>
-  <div class="calculator">
-   <div class="panel">
-    <h3>معلومات الرحلة</h3>
-    <label for="days">عدد أيام الرحلة</label>
-    <input id="days" type="number" min="1" max="365" value="3">
-    <label for="daily">المصروف اليومي للشخص بالدينار</label>
-    <input id="daily" type="number" min="0" max="100000000" value="50000">
-    <label for="people">عدد المسافرين</label>
-    <input id="people" type="number" min="1" max="100" value="1">
-    <button class="btn" id="calculate" type="button">احسب الميزانية</button>
-   </div>
-   <div class="panel">
-    <h3>نتيجة الرحلة</h3>
-    <div class="result" id="budgetResult" aria-live="polite">أدخل معلومات رحلتك واضغط على زر الحساب.</div>
-    <p class="muted">هذه حاسبة حسابية فقط، وليست قائمة أسعار رسمية أو ضماناً لتكاليف الرحلة.</p>
-   </div>
-  </div>
- </div>
 </section>
 
-<section class="section" id="guide">
- <div class="container">
-  <div class="section-title">
-   <h2>دليل المسافر</h2>
-   <p>معلومات أساسية تساعدك على التخطيط لرحلتك داخل العراق.</p>
+<section id="checklist">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>قائمة تجهيز الرحلة</h2><p>ضع علامة على ما جهزته قبل الانطلاق</p></div>
+    </div>
+    <div class="checklist">
+      <label class="check"><input type="checkbox"> الهوية والمستمسكات الرسمية</label>
+      <label class="check"><input type="checkbox"> الهاتف والشاحن</label>
+      <label class="check"><input type="checkbox"> حجز الإقامة إن وجد</label>
+      <label class="check"><input type="checkbox"> مبلغ نقدي كافٍ</label>
+      <label class="check"><input type="checkbox"> ملابس مناسبة للطقس</label>
+      <label class="check"><input type="checkbox"> أرقام التواصل المهمة</label>
+      <label class="check"><input type="checkbox"> التأكد من أوقات الزيارة</label>
+      <label class="check"><input type="checkbox"> معرفة مسار الرحلة</label>
+    </div>
   </div>
-  <div class="grid">
-   <article class="info-card"><div class="emoji">🚕</div><h3>النقل والمواصلات</h3><p>تحقق من وسيلة النقل والأجرة والمسافة، واتفق على السعر قبل بدء الرحلة.</p></article>
-   <article class="info-card"><div class="emoji">🏨</div><h3>الفنادق والإقامة</h3><p>قارن خيارات الإقامة وتحقق من الموقع والخدمات والسعر النهائي قبل الحجز.</p></article>
-   <article class="info-card"><div class="emoji">🍽️</div><h3>المطاعم والطعام</h3><p>اكتشف المطبخ العراقي وتحقق من قائمة الأسعار الحالية قبل الطلب.</p></article>
-   <article class="info-card"><div class="emoji">💱</div><h3>العملة والصرف</h3><p>العملة الرسمية هي الدينار العراقي. تحقق من سعر الصرف لدى الجهات المعتمدة.</p></article>
-   <article class="info-card"><div class="emoji">📱</div><h3>الاتصالات والإنترنت</h3><p>تحقق من خيارات شرائح الاتصال وباقات الإنترنت المتاحة للزوار.</p></article>
-   <article class="info-card"><div class="emoji">🧭</div><h3>التخطيط للزيارة</h3><p>تحقق من ظروف الطريق وساعات الزيارة والإرشادات الرسمية قبل التوجه لأي موقع.</p></article>
-  </div>
-  <div class="note">تنبيه: الأسعار والخدمات تتغير. لا تعتمد على أي سعر تقديري باعتباره سعراً رسمياً، وتحقق من مقدم الخدمة قبل الدفع.</div>
- </div>
 </section>
 
-<section class="section white-section">
- <div class="container">
-  <div class="section-title">
-   <h2>قائمة تجهيز المسافر</h2>
-   <p>ضع علامة أمام الأشياء التي جهزتها قبل رحلتك.</p>
+<section id="tips">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>قبل أن تبدأ رحلتك</h2><p>نصائح مهمة لكل زائر</p></div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><div class="emoji">📍</div><h3>تحقق من الموقع</h3><p>تأكد من موقع الوجهة والطريق قبل الانطلاق.</p></article>
+      <article class="feature"><div class="emoji">☎️</div><h3>اسأل عن الأسعار</h3><p>اتفق مع مقدم الخدمة على السعر قبل استخدامه.</p></article>
+      <article class="feature"><div class="emoji">🕒</div><h3>أوقات الزيارة</h3><p>تحقق من مواعيد العمل والإغلاق قبل الذهاب.</p></article>
+    </div>
+    <p class="notice" style="margin-top:18px">قد تتغير ظروف الطرق وأوقات العمل وإرشادات السفر. استعن بالجهات الرسمية والمحلية وتحقق من المعلومات قبل اتخاذ قرارك.</p>
   </div>
-  <div class="checklist">
-   <label class="check-item"><input type="checkbox"> وثائق السفر والهوية اللازمة</label>
-   <label class="check-item"><input type="checkbox"> حجز الإقامة وتفاصيل الفندق</label>
-   <label class="check-item"><input type="checkbox"> شاحن الهاتف وبطارية متنقلة</label>
-   <label class="check-item"><input type="checkbox"> مبلغ نقدي ووسيلة دفع مناسبة</label>
-   <label class="check-item"><input type="checkbox"> معرفة الطريق وموقع الوجهة</label>
-   <label class="check-item"><input type="checkbox"> مراجعة الإرشادات الرسمية قبل السفر</label>
-  </div>
- </div>
 </section>
 
-<section class="section" id="sources">
- <div class="container">
-  <div class="section-title">
-   <h2>مصادر المعلومات</h2>
-   <p>روابط لمؤسسات ومراجع يمكن الرجوع إليها للتحقق من المعلومات.</p>
+<section id="sources">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>مصادر مفيدة</h2><p>روابط للبحث والتحقق من المعلومات</p></div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><h3>اليونسكو</h3><p>معلومات عن مواقع التراث العالمي.</p><a class="text-btn" href="https://whc.unesco.org/" target="_blank" rel="noopener">زيارة الموقع ↗</a></article>
+      <article class="feature"><h3>خرائط OpenStreetMap</h3><p>استكشاف المواقع والطرق.</p><a class="text-btn" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">فتح الخرائط ↗</a></article>
+      <article class="feature"><h3>البنك المركزي العراقي</h3><p>معلومات مالية ومصرفية رسمية.</p><a class="text-btn" href="https://cbi.iq/" target="_blank" rel="noopener">زيارة الموقع ↗</a></article>
+    </div>
   </div>
-  <div class="sources">
-   <a href="https://whc.unesco.org/en/statesparties/IQ/" target="_blank" rel="noopener noreferrer">اليونسكو — مواقع التراث العالمي في العراق ↗</a>
-   <a href="https://cbi.iq/" target="_blank" rel="noopener noreferrer">البنك المركزي العراقي — المعلومات النقدية ↗</a>
-   <a href="https://mop.gov.iq/" target="_blank" rel="noopener noreferrer">وزارة التخطيط العراقية ↗</a>
-   <a href="https://www.who.int/countries/irq" target="_blank" rel="noopener noreferrer">منظمة الصحة العالمية — العراق ↗</a>
-   <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap — الخرائط ↗</a>
-   <a href="https://www.gov.uk/foreign-travel-advice/iraq" target="_blank" rel="noopener noreferrer">إرشادات السفر إلى العراق — الحكومة البريطانية ↗</a>
-  </div>
-  <div class="note">المصادر روابط مرجعية وليست اتصالاً مباشراً بقاعدة بيانات. يجب التحقق من كل معلومة وتاريخ تحديثها قبل اعتمادها.</div>
- </div>
 </section>
 </main>
 
 <footer>
- <div class="container">
-  <strong>دليل العراق | DAL</strong>
-  <p>اكتشف العراق... أرض الحضارات والتاريخ.</p>
-  <p>إعداد وتطوير: منتظر علي ربح</p>
-  <p>الرابع العلمي — الشعبة دال</p>
-  <p class="muted">© 2026 DAL — مشروع تعريفي سياحي</p>
- </div>
+  <div class="container footer-inner">
+    <div><strong class="gold">دليل العراق | DAL</strong><br>نافذتك لاكتشاف أرض الحضارات.</div>
+    <div>إعداد: منتظر علي ربح<br>الرابع العلمي – الشعبة دال</div>
+    <div>© <span id="year"></span> DAL · Iraq Guide</div>
+  </div>
 </footer>
 
-<button id="topBtn" type="button" aria-label="العودة للأعلى">↑</button>
+<div class="modal" id="placeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="إغلاق">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<button class="top" id="topBtn" aria-label="العودة للأعلى">↑</button>
 
 <script>
 "use strict";
 
-/* بيانات المحافظات */
+const places = [
+ {name:"بوابة عشتار",city:"بابل",type:"آثار",img:"babylon.jpg",desc:"من أشهر الشواهد الأثرية المرتبطة بمدينة بابل القديمة، وترتبط بتاريخ بلاد الرافدين.",map:"بوابة عشتار العراق"},
+ {name:"آثار بابل",city:"بابل",type:"آثار",img:"babylon.jpg",desc:"مدينة تاريخية بارزة ارتبط اسمها بالحضارة البابلية وإرثها المعماري والثقافي.",map:"آثار بابل العراق"},
+ {name:"زقورة أور",city:"ذي قار",type:"آثار",img:"ur.jpg",desc:"صرح أثري سومري بارز من معالم مدينة أور القديمة.",map:"زقورة أور العراق"},
+ {name:"قلعة أربيل",city:"أربيل",type:"تراث",img:"erbil.jpg",desc:"قلعة تاريخية تقع في قلب مدينة أربيل وتعد من أبرز معالمها التراثية.",map:"قلعة أربيل"},
+ {name:"أهوار العراق",city:"ذي قار وميسان والبصرة",type:"طبيعة",img:"marshes.jpg",desc:"بيئة مائية فريدة في جنوب العراق، ذات قيمة طبيعية وثقافية كبيرة.",map:"أهوار العراق"},
+ {name:"مدينة بغداد",city:"بغداد",type:"مدن",img:"baghdad.jpg",desc:"عاصمة العراق ومدينة ذات تاريخ طويل ومعالم ثقافية وأسواق ومتاحف.",map:"بغداد العراق"},
+ {name:"شط العرب",city:"البصرة",type:"طبيعة",img:"basra.jpg",desc:"مجرى مائي معروف في محافظة البصرة، وترتبط به مشاهد النخيل والنهر.",map:"شط العرب البصرة"},
+ {name:"المئذنة الملوية",city:"صلاح الدين",type:"آثار",img:"samarra.jpg",desc:"من أبرز المعالم التاريخية في مدينة سامراء.",map:"المئذنة الملوية سامراء"},
+ {name:"مدينة الموصل القديمة",city:"نينوى",type:"تراث",img:"mosul.jpg",desc:"منطقة تاريخية تعكس تنوع العمارة والأسواق والتراث في الموصل.",map:"مدينة الموصل القديمة"}
+];
+
 const governorates = [
- ["بغداد","العاصمة العراقية ومركز التاريخ والحياة الحديثة.","🏙️"],
- ["البصرة","مدينة شط العرب والموانئ والتراث البحري.","🌊"],
- ["نينوى","أرض نينوى والموصل وآثار الحضارات القديمة.","🏛️"],
- ["أربيل","مدينة القلعة التاريخية والطبيعة الجبلية.","🏰"],
- ["السليمانية","مدينة الثقافة والجبال والمتاحف.","⛰️"],
- ["دهوك","طبيعة جبلية وشلالات ومواقع أثرية.","🏞️"],
- ["كركوك","مدينة تاريخية متعددة الثقافات.","🕌"],
- ["الأنبار","مساحات صحراوية ونهر الفرات ومواقع تاريخية.","🏜️"],
- ["صلاح الدين","تاريخ سامراء وتكريت وآثارها.","🕌"],
- ["ديالى","بساتين وأنهار ومواقع تاريخية.","🌳"],
- ["بابل","موطن الحضارة البابلية وآثارها الشهيرة.","🦁"],
- ["كربلاء","مدينة ذات مكانة دينية وتاريخية.","🕌"],
- ["النجف","مدينة العلم والتراث والمعالم التاريخية.","📚"],
- ["القادسية","أرض الديوانية والمواقع التراثية.","🌾"],
- ["المثنى","البادية العراقية والمواقع التاريخية.","🏜️"],
- ["ذي قار","موطن مدينة أور وآثار سومر.","🏛️"],
- ["ميسان","الأهوار والطبيعة المائية والتراث.","🛶"],
- ["واسط","مدينة الكوت وأرض زراعية على دجلة.","🌿"],
- ["حلبجة","مدينة تاريخية وطبيعة جبلية وتراث كردستاني.","🌄"]
+"بغداد","نينوى","البصرة","أربيل","النجف","كربلاء","ذي قار",
+"الأنبار","ديالى","كركوك","صلاح الدين","بابل","واسط",
+"ميسان","المثنى","القادسية","دهوك","السليمانية","حلبجة"
 ];
 
-/* بيانات المعالم */
-const landmarks = [
- ["بابل الأثرية","بابل","آثار الحضارة البابلية القديمة.","🦁","archaeology"],
- ["زقورة أور","ذي قار","أحد أشهر المعالم السومرية القديمة.","🏛️","archaeology"],
- ["قلعة أربيل","أربيل","قلعة تاريخية في قلب مدينة أربيل.","🏰","heritage"],
- ["المدرسة المستنصرية","بغداد","صرح تاريخي من العمارة الإسلامية.","📚","heritage"],
- ["ملوية سامراء","صلاح الدين","مئذنة تاريخية مميزة في سامراء.","🕌","archaeology"],
- ["الأهوار العراقية","ذي قار وميسان والبصرة","بيئة طبيعية وثقافية فريدة.","🛶","nature"],
- ["مدينة الحضر","نينوى","مدينة أثرية تعكس حضارة قديمة.","🏛️","archaeology"],
- ["الجامع النوري","نينوى","معلم تاريخي معروف في الموصل.","🕌","heritage"],
- ["شط العرب","البصرة","ملتقى دجلة والفرات في جنوب العراق.","🌊","nature"]
-];
+let currentFilter = "الكل";
+let english = false;
 
-const cityGrid = document.getElementById("cityGrid");
-const landmarkGrid = document.getElementById("landmarkGrid");
-const citySearch = document.getElementById("citySearch");
-const landmarkSearch = document.getElementById("landmarkSearch");
+const $ = id => document.getElementById(id);
 
-function normalize(text) {
- return String(text).toLowerCase().trim()
-  .replace(/[أإآ]/g,"ا").replace(/ة/g,"ه")
-  .replace(/ى/g,"ي").replace(/ـ/g,"");
+function safeImage(file, alt){
+ return `<img src="images/${file}" alt="${alt}" loading="lazy"
+ onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22300%22 viewBox=%220 0 600 300%22%3E%3Crect width=%22600%22 height=%22300%22 fill=%22%2317372e%22/%3E%3Ctext x=%22300%22 y=%22155%22 fill=%22%23d7b56d%22 font-size=%2225%22 text-anchor=%22middle%22%3EDAL%3C/text%3E%3C/svg%3E'">`;
 }
 
-function makeCard(title,location,description,emoji,category) {
- const article = document.createElement("article");
- article.className = "card";
-
- const visual = document.createElement("div");
- visual.className = "card-visual";
- visual.textContent = emoji;
- visual.setAttribute("aria-hidden","true");
-
- const content = document.createElement("div");
- content.className = "card-content";
-
- const tag = document.createElement("span");
- tag.className = "tag";
- tag.textContent = location;
-
- const heading = document.createElement("h3");
- heading.textContent = title;
-
- const paragraph = document.createElement("p");
- paragraph.textContent = description;
-
- const link = document.createElement("a");
- link.className = "btn";
- link.textContent = "عرض الموقع على الخريطة";
- link.href = "https://www.openstreetmap.org/search?query=" +
-  encodeURIComponent(title + " " + location + " Iraq");
- link.target = "_blank";
- link.rel = "noopener noreferrer";
-
- content.append(tag,heading,paragraph,link);
- article.append(visual,content);
- return article;
-}
-
-function renderCities(items) {
- cityGrid.replaceChildren();
- if (!items.length) {
-  const empty = document.createElement("p");
-  empty.className = "empty";
-  empty.textContent = "لم نعثر على محافظة بهذا الاسم.";
-  cityGrid.append(empty);
-  return;
- }
- items.forEach(item => {
-  cityGrid.append(makeCard(item[0],item[0],item[1],item[2]));
- });
-}
-
-let activeFilter = "all";
-
-function renderLandmarks() {
- const query = normalize(landmarkSearch.value);
- const results = landmarks.filter(item =>
-  (activeFilter === "all" || item[4] === activeFilter) &&
-  normalize(item.join(" ")).includes(query)
+function renderPlaces(query=""){
+ const grid = $("placesGrid");
+ const filtered = places.filter(p =>
+  (currentFilter==="الكل" || p.type===currentFilter) &&
+  (p.name+" "+p.city+" "+p.type).toLowerCase().includes(query.toLowerCase())
  );
-
- landmarkGrid.replaceChildren();
-
- if (!results.length) {
-  const empty = document.createElement("p");
-  empty.className = "empty";
-  empty.textContent = "لم نعثر على معلم مطابق.";
-  landmarkGrid.append(empty);
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">لم نعثر على نتائج. جرّب كلمة أخرى.</div>';
   return;
  }
-
- results.forEach(item => {
-  landmarkGrid.append(makeCard(item[0],item[1],item[2],item[3],item[4]));
- });
+ grid.innerHTML=filtered.map((p)=>{
+  const index=places.indexOf(p);
+  return `<article class="card">
+   ${safeImage(p.img,p.name)}
+   <div class="card-body">
+    <span class="tag">${p.type}</span>
+    <h3>${p.name}</h3><p>${p.city}</p>
+    <div class="card-foot">
+     <button class="text-btn" data-details="${index}">التفاصيل ←</button>
+     <a class="text-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.map)}" target="_blank" rel="noopener">الخريطة ↗</a>
+    </div>
+   </div></article>`;
+ }).join("");
 }
 
-citySearch.addEventListener("input",() => {
- const query = normalize(citySearch.value);
- renderCities(governorates.filter(item =>
-  normalize(item.join(" ")).includes(query)
- ));
+function renderGovernorates(){
+ $("governoratesGrid").innerHTML=governorates.map((name,i)=>
+ `<article class="card"><div class="card-body">
+ <span class="tag">محافظة عراقية</span><h3>${name}</h3>
+ <p>اكتشف المعالم والمناطق السياحية في ${name}.</p>
+ <div class="card-foot">
+ <a class="text-btn" target="_blank" rel="noopener"
+ href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+" العراق")}">استكشف الخريطة ↗</a>
+ </div></div></article>`).join("");
+}
+
+function showDetails(index){
+ const p=places[index];
+ if(!p)return;
+ $("modalContent").innerHTML=`
+ ${safeImage(p.img,p.name)}
+ <span class="tag" style="margin-top:12px">${p.type}</span>
+ <h2 id="modalTitle">${p.name}</h2>
+ <p>${p.desc}</p>
+ <p class="gold">المحافظة / المنطقة: ${p.city}</p>
+ <a class="btn" target="_blank" rel="noopener"
+ href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.map)}">افتح الموقع على الخريطة</a>`;
+ $("placeModal").classList.add("show");
+}
+
+$("placesGrid").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-details]");
+ if(btn)showDetails(Number(btn.dataset.details));
+});
+$("closeModal").addEventListener("click",()=>$("placeModal").classList.remove("show"));
+$("placeModal").addEventListener("click",e=>{
+ if(e.target===$("placeModal"))$("placeModal").classList.remove("show");
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")$("placeModal").classList.remove("show");
 });
 
-landmarkSearch.addEventListener("input",renderLandmarks);
-
-document.querySelectorAll(".filter").forEach(button => {
- button.addEventListener("click",() => {
-  document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-  button.classList.add("active");
-  activeFilter = button.dataset.filter;
-  renderLandmarks();
- });
+$("filters").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-filter]");
+ if(!btn)return;
+ currentFilter=btn.dataset.filter;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
+ renderPlaces($("searchInput").value.trim());
 });
 
-/* حاسبة الميزانية */
-document.getElementById("calculate").addEventListener("click",() => {
- const days = Number(document.getElementById("days").value);
- const daily = Number(document.getElementById("daily").value);
- const people = Number(document.getElementById("people").value);
- const result = document.getElementById("budgetResult");
+function search(){
+ renderPlaces($("searchInput").value.trim());
+ $("discover").scrollIntoView({behavior:"smooth"});
+}
+$("searchBtn").addEventListener("click",search);
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
 
- if (!Number.isSafeInteger(days) || days < 1 || days > 365 ||
-     !Number.isSafeInteger(people) || people < 1 || people > 100 ||
-     !Number.isFinite(daily) || daily < 0 || daily > 100000000) {
-  result.textContent = "يرجى إدخال أرقام صحيحة ضمن الحدود المحددة.";
-  return;
- }
-
- const total = days * daily * people;
- result.textContent = "الميزانية التقديرية: " +
-  total.toLocaleString("en-US") + " دينار عراقي";
+function calculate(){
+ const people=Math.max(1,Math.min(30,Number($("people").value)||1));
+ const days=Math.max(1,Math.min(90,Number($("days").value)||1));
+ const transport=Math.max(0,Number($("transport").value)||0);
+ const food=Math.max(0,Number($("food").value)||0);
+ const stay=Math.max(0,Number($("stay").value)||0);
+ const activities=Math.max(0,Number($("activities").value)||0);
+ const total=(transport+food)*people*days+stay*days+activities;
+ $("budgetResult").textContent="التكلفة التقديرية: "+Math.round(total).toLocaleString("en-US")+" د.ع";
+}
+$("calculateBtn").addEventListener("click",calculate);
+["people","days","transport","food","stay","activities"].forEach(id=>{
+ $(id).addEventListener("input",calculate);
 });
 
-/* قائمة الهاتف */
-const menuBtn = document.getElementById("menuBtn");
-const navigation = document.getElementById("navigation");
-
-menuBtn.addEventListener("click",() => {
- const open = navigation.classList.toggle("open");
- menuBtn.setAttribute("aria-expanded",String(open));
+$("menuBtn").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
+$("navLinks").addEventListener("click",e=>{
+ if(e.target.tagName==="A")$("navLinks").classList.remove("open");
 });
+$("topBtn").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 
-navigation.querySelectorAll("a").forEach(link => {
- link.addEventListener("click",() => navigation.classList.remove("open"));
-});
-
-/* تبديل العربية والإنجليزية */
-let currentLanguage = "ar";
-const languageBtn = document.getElementById("languageBtn");
-
-const translations = {
- en: {
-  title:"Discover Iraq",
-  subtitle:"From North to South",
-  eyebrow:"Land of Civilizations and History",
-  intro:"Iraq deserves to be discovered",
-  introText:"From Sumer and Babylon to modern cities, Iraq offers historical, cultural and natural diversity.",
-  governorates:"Iraqi Governorates",
-  landmarks:"Historical Landmarks",
-  budget:"Trip Budget Calculator",
-  guide:"Traveler Guide",
-  sources:"Information Sources",
-  home:"Home",
-  searchCity:"Search for an Iraqi governorate...",
-  searchLandmark:"Search for a landmark...",
-  explore:"Explore Governorates",
-  discover:"Discover landmarks"
+const translations={
+ ar:{
+  eyebrow:"اكتشف حضارة تمتد لآلاف السنين",
+  title:'العراق.. حكاية أرض<br><span class="gold">لا تشبه أي مكان</span>',
+  desc:"من آثار بابل وأور إلى أهوار الجنوب وجبال الشمال. دليلك لاكتشاف أجمل الأماكن والتخطيط لرحلتك في العراق.",
+  discover:"ابدأ الاستكشاف ←",plan:"خطط لرحلتك",search:"ابحث عن مدينة أو معلم سياحي...",
+  searchBtn:"بحث",lang:"English"
  },
- ar: {
-  title:"اكتشف العراق",
-  subtitle:"من الشمال إلى الجنوب",
-  eyebrow:"أرض الحضارات والتاريخ",
-  intro:"العراق يستحق أن تكتشفه",
-  introText:"من حضارات سومر وبابل إلى المدن الحديثة، يقدم العراق تنوعاً تاريخياً وثقافياً وطبيعياً.",
-  governorates:"محافظات العراق",
-  landmarks:"معالم العراق التاريخية",
-  budget:"حاسبة ميزانية الرحلة",
-  guide:"دليل المسافر",
-  sources:"مصادر المعلومات",
-  home:"الرئيسية",
-  searchCity:"ابحث عن محافظة عراقية...",
-  searchLandmark:"ابحث عن معلم أثري...",
-  explore:"اكتشف المحافظات",
-  discover:"استكشف المعالم"
+ en:{
+  eyebrow:"Discover a civilization thousands of years old",
+  title:'Iraq: A land<br><span class="gold">like no other</span>',
+  desc:"From the ancient sites of Babylon and Ur to the southern marshes and northern mountains. Discover Iraq and plan your journey.",
+  discover:"Start exploring →",plan:"Plan your trip",search:"Search for a city or attraction...",
+  searchBtn:"Search",lang:"العربية"
  }
 };
 
-function setLanguage(language) {
- currentLanguage = language;
- const english = language === "en";
- document.documentElement.lang = language;
- document.documentElement.dir = english ? "ltr" : "rtl";
- languageBtn.textContent = english ? "عربي" : "EN";
-
- document.querySelectorAll("nav a").forEach(link => {
-  link.textContent = link.dataset[language];
- });
-
- const hero = document.querySelector(".hero");
- hero.querySelector(".eyebrow").textContent = translations[language].eyebrow;
- hero.querySelector("h1").innerHTML =
-  translations[language].title + "<br><span>" +
-  translations[language].subtitle + "</span>";
-
- document.querySelector("#governorates h2").textContent = translations[language].governorates;
- document.querySelector("#landmarks h2").textContent = translations[language].landmarks;
- document.querySelector("#budget h2").textContent = translations[language].budget;
- document.querySelector("#guide h2").textContent = translations[language].guide;
- document.querySelector("#sources h2").textContent = translations[language].sources;
-
- citySearch.placeholder = translations[language].searchCity;
- landmarkSearch.placeholder = translations[language].searchLandmark;
-}
-
-languageBtn.addEventListener("click",() => {
- setLanguage(currentLanguage === "ar" ? "en" : "ar");
+$("langBtn").addEventListener("click",()=>{
+ english=!english;
+ const t=english?translations.en:translations.ar;
+ document.documentElement.lang=english?"en":"ar";
+ document.documentElement.dir=english?"ltr":"rtl";
+ $("heroEyebrow").textContent=t.eyebrow;
+ $("heroTitle").innerHTML=t.title;
+ $("heroDesc").textContent=t.desc;
+ $("discoverBtn").textContent=t.discover;
+ $("planBtn").textContent=t.plan;
+ $("searchInput").placeholder=t.search;
+ $("searchBtn").textContent=t.searchBtn;
+ $("langBtn").textContent=t.lang;
 });
 
-/* زر العودة للأعلى */
-const topBtn = document.getElementById("topBtn");
-window.addEventListener("scroll",() => {
- topBtn.classList.toggle("show",window.scrollY > 450);
-});
-topBtn.addEventListener("click",() => {
- window.scrollTo({top:0,behavior:"smooth"});
-});
-
-/* بدء الموقع */
-renderCities(governorates);
-renderLandmarks();
-
-console.info("DAL website started successfully.");
+$("year").textContent=new Date().getFullYear();
+renderPlaces();
+renderGovernorates();
+calculate();
 </script>
-
 </body>
 </html>
